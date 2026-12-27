@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn to code AI, build apps and games, and start a business with NovaMind AGB.">
+  <title>NovaMind AGB | Learn, build, launch</title>
+  <style>
+    :root {
+      --ink: #123b68;
+      --muted: #294a68;
+      --blue: #123b68;
+      --blue-dark: #123b68;
+      --green: #00695c;
+      --green-dark: #004d40;
+      --line: #a9cbea;
+      --soft-blue: #ddecfb;
+      --shadow: 0 16px 42px rgba(34, 79, 107, .09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(169,203,234,.9); background: rgba(255,255,255,.97); backdrop-filter: blur(12px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 1.22rem; font-weight: 850; letter-spacing: -.04em; color: var(--green-dark); }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 12px; color: white; background: linear-gradient(140deg, #9adca2, #62b9d1); font-size: 1.1rem; }
+    .nav-links { display: flex; align-items: center; gap: 15px; }
+    .nav-links a { text-decoration: none; font-size: .84rem; color: #536579; font-weight: 700; white-space: nowrap; }
+    .nav-links a:hover { color: var(--blue-dark); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: 11px 19px; background: var(--green); color: white !important; text-decoration: none; font-size: .92rem; font-weight: 750; transition: transform .18s ease, box-shadow .18s ease; }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: #00574d; box-shadow: 0 8px 20px rgba(0,77,64,.25); }
+    .nav-links .nav-advanced { padding: 10px 15px; background: var(--green); color: white !important; }
+    .nav-links .nav-advanced:hover { background: #00574d; }
+    .nav-links .nav-ps5 { color: var(--blue-dark); font-weight: 800; }
+    .account-button { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 50%; background: var(--green); color: white; font: inherit; font-size: 1.05rem; font-weight: 850; cursor: pointer; box-shadow: 0 5px 15px rgba(0,77,64,.25); }
+    .account-button:hover { background: #00574d; transform: translateY(-1px); }
+    .view-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; color: var(--blue-dark); font-size: .9rem; font-weight: 750; }
+    .view-switch[hidden] { display: none; }
+    .loading-overlay { position: fixed; inset: 0; z-index: 20; width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; border: 0; display: grid; place-items: center; background: rgba(255,255,255,.88); backdrop-filter: blur(3px); }
+    .loading-overlay:not([open]) { display: none; }
+    .loading-overlay::backdrop { background: transparent; }
+    .loading-panel { display: grid; justify-items: center; gap: 12px; min-width: 150px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 20px; background: white; color: var(--blue-dark); font-size: .9rem; font-weight: 750; box-shadow: var(--shadow); }
+    .loading-dots { width: 46px; height: 46px; border: 5px dotted var(--green-dark); border-radius: 50%; animation: spin 850ms linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .account-dialog { width: min(440px, calc(100% - 28px)); padding: 0; border: 1px solid var(--line); border-radius: 22px; color: var(--ink); box-shadow: 0 24px 80px rgba(24, 39, 55, .25); }
+    .account-dialog::backdrop { background: rgba(25, 42, 59, .48); backdrop-filter: blur(3px); }
+    .account-dialog-content { padding: 28px; }
+    .account-dialog h2 { margin: 0 0 9px; color: var(--blue-dark); font-size: 1.55rem; }
+    .account-dialog p { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
+    .account-dialog label { display: block; margin-bottom: 7px; color: #344b60; font-size: .9rem; font-weight: 750; }
+    .account-dialog input { width: 100%; padding: 12px 13px; border: 1px solid #d9e4ec; border-radius: 11px; font: inherit; }
+    .account-dialog input:focus { outline: 3px solid #eee6ff; border-color: #9c7ade; }
+    .account-dialog .account-disclaimer { margin: 13px 0 18px; padding: 11px 12px; border-radius: 11px; background: #f7f3ff; color: #5c4b79; font-size: .8rem; }
+    .account-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .account-dialog-actions button { padding: 10px 15px; border: 1px solid var(--green-dark); border-radius: 999px; background: var(--green); color: white; font: inherit; font-weight: 750; cursor: pointer; }
+    .account-dialog-actions .account-save { border-color: var(--green-dark); background: var(--green); color: white; }
+    .account-status { min-height: 1.2em; margin-top: 12px !important; color: #5c4b79 !important; font-size: .82rem !important; }
+    .hero { padding: 82px 0 72px; overflow: hidden; background: #fff; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 48px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 16px; color: var(--blue-dark); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 23px; height: 2px; background: var(--green); }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -.04em; }
+    h1 { max-width: 650px; margin: 0; color: var(--blue-dark); font-size: clamp(2.7rem, 6vw, 4.65rem); }
+    h1 span { color: var(--blue-dark); }
+    .hero-copy { max-width: 560px; margin: 22px 0 28px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+    .button.secondary { border: 1px solid var(--green-dark); background: var(--green); color: white !important; }
+    .hero-note { margin: 20px 0 0; color: #748396; font-size: .84rem; }
+    .hero-art { position: relative; }
+    .hero-art img { display: block; width: 100%; height: 400px; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow); }
+    .floating-note { position: absolute; right: -14px; bottom: 25px; max-width: 220px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 17px; background: white; box-shadow: var(--shadow); font-size: .9rem; font-weight: 700; }
+    .floating-note span { display: block; color: var(--green-dark); font-size: .78rem; font-weight: 800; }
+    section { padding: 76px 0; }
+    .section-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+    .section-heading h2 { margin: 0 0 12px; color: var(--blue-dark); font-size: clamp(2rem, 4vw, 2.8rem); }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .track { padding: 23px 20px; border: 1px solid var(--line); border-radius: 19px; background: #fff; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+    .track:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .track-icon { display: grid; width: 43px; height: 43px; margin-bottom: 15px; place-items: center; border-radius: 14px; background: var(--soft-blue); font-size: 1.25rem; }
+    .track h3 { margin: 0 0 8px; color: var(--blue-dark); font-size: 1.08rem; }
+    .track p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .curriculum { background: #fff; }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: -7px 0 28px; }
+    .filter { border: 1px solid var(--green-dark); border-radius: 999px; padding: 8px 15px; background: var(--green); color: white; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+    .filter[aria-pressed="true"] { border-color: #008577; background: #00574d; color: white; }
+    .lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .lesson { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; transition: transform .18s ease, box-shadow .18s ease; }
+    .lesson:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .lesson img { display: block; width: 100%; height: 172px; object-fit: cover; background: #eaf5fb; }
+    .lesson-content { padding: 17px 18px 19px; }
+    .lesson-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+    .tag { padding: 4px 9px; border-radius: 999px; background: #edf8fc; color: var(--blue-dark); font-size: .7rem; font-weight: 800; }
+    .lesson-number { color: #8a98a8; font-size: .75rem; font-weight: 750; }
+    .lesson h3 { margin: 0 0 7px; color: var(--blue-dark); font-size: 1.04rem; letter-spacing: -.02em; }
+    .lesson p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .lesson[hidden] { display: none; }
+    .lesson-open { margin-top: 15px; padding: 8px 13px; border: 1px solid var(--green-dark); border-radius: 999px; background: var(--green); color: white; font: inherit; font-size: .82rem; font-weight: 750; cursor: pointer; }
+    .lesson-open:hover { background: #00574d; }
+    .lesson-flow { margin-top: 30px; padding: clamp(20px, 4vw, 38px); border: 1px solid #c9dff0; border-radius: 24px; background: white; box-shadow: var(--shadow); }
+    .lesson-flow[hidden] { display: none; }
+    .curriculum[data-lesson-open="true"] .section-heading, .curriculum[data-lesson-open="true"] .filter-bar, .curriculum[data-lesson-open="true"] .lesson-grid { display: none; }
+    .flow-return { margin-bottom: 20px; }
+    .flow-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
+    .flow-track { margin: 0; color: var(--blue-dark); font-size: .78rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .flow-progress { width: min(320px, 50%); }
+    .flow-progress-label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+    progress { width: 100%; height: 9px; overflow: hidden; border: 0; border-radius: 999px; appearance: none; }
+    progress::-webkit-progress-bar { border-radius: 999px; background: #edf2f6; }
+    progress::-webkit-progress-value { border-radius: 999px; background: linear-gradient(90deg, #93d69b, #70b9e8); }
+    progress::-moz-progress-bar { border-radius: 999px; background: linear-gradient(90deg, #93d69b, #70b9e8); }
+    .flow-content h3 { margin: 0 0 10px; color: var(--blue-dark); font-size: clamp(1.45rem, 3vw, 2rem); }
+    .flow-intro { max-width: 760px; margin: 0 0 25px; color: var(--muted); }
+    .flow-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .flow-note { padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: #fcfeff; }
+    .flow-note h4 { margin: 0 0 10px; color: var(--blue-dark); font-size: .95rem; }
+    .flow-note p { margin: 0; color: #5b6d7f; font-size: .9rem; }
+    .flow-note ol, .flow-note ul { margin: 0; padding-left: 20px; color: #5b6d7f; font-size: .9rem; }
+    .flow-note li + li { margin-top: 6px; }
+    .reflection { margin-top: 20px; padding-top: 21px; border-top: 1px solid var(--line); }
+    .reflection label { display: block; margin-bottom: 8px; color: var(--blue-dark); font-size: .92rem; font-weight: 750; }
+    .reflection textarea { display: block; width: 100%; min-height: 100px; resize: vertical; padding: 12px 14px; border: 1px solid #d9e4ec; border-radius: 12px; color: var(--ink); font: inherit; }
+    .reflection textarea:focus { outline: 3px solid #dff3ff; border-color: #80c4e8; }
+    .reflection-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 13px; }
+    .reflection-status { color: var(--muted); font-size: .82rem; }
+    .flow-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 23px; }
+    .flow-nav button { border: 1px solid var(--green-dark); border-radius: 999px; padding: 10px 17px; background: var(--green); color: white; font: inherit; font-weight: 750; cursor: pointer; }
+    .flow-nav button:disabled { opacity: .45; cursor: not-allowed; }
+    .notes { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 42px; }
+    .notes-picture img { width: 100%; height: 350px; object-fit: cover; border-radius: 25px; }
+    .notes-copy h2 { margin: 0 0 15px; color: var(--blue-dark); font-size: clamp(2rem, 4vw, 2.7rem); }
+    .notes-copy > p { color: var(--muted); }
+    .note-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 23px 0 0; padding: 0; list-style: none; }
+    .note-list li { position: relative; padding-left: 25px; color: #45596c; font-size: .92rem; }
+    .note-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green-dark); font-weight: 900; }
+    .safe-games { padding: 25px 27px; border: 1px solid #dceef8; border-radius: 19px; background: #fff; }
+    .safe-games h3 { margin: 0 0 8px; color: var(--blue-dark); }
+    .safe-games p { margin: 0; color: #526579; font-size: .91rem; }
+    .safe-games a { color: var(--blue-dark); font-weight: 750; }
+    .advanced-section { background: #fff; }
+    .advanced-intro { max-width: 760px; margin: -10px auto 30px; text-align: center; color: var(--muted); }
+    .advanced-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .advanced-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 8px 24px rgba(34, 79, 107, .045); }
+    .advanced-card img { display: block; width: 100%; height: 155px; object-fit: cover; background: #eaf5fb; }
+    .advanced-card-copy { padding: 17px; }
+    .advanced-card h3 { margin: 0 0 9px; color: var(--blue-dark); font-size: 1.02rem; }
+    .advanced-card[hidden] { display: none; }
+    .advanced-grid.single-lesson { grid-template-columns: minmax(0, 780px); justify-content: center; }
+    .advanced-section[data-lesson-open="true"] .section-heading, .advanced-section[data-lesson-open="true"] .advanced-intro, .advanced-section[data-lesson-open="true"] .advanced-videos { display: none; }
+    .advanced-card p { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+    .advanced-card ul { margin: 0; padding-left: 18px; color: #526579; font-size: .82rem; }
+    .advanced-card li + li { margin-top: 5px; }
+    .advanced-videos { margin-top: 47px; }
+    .advanced-videos h3 { margin: 0 0 10px; text-align: center; color: var(--blue-dark); font-size: 1.55rem; }
+    .advanced-videos > p { max-width: 700px; margin: 0 auto 22px; text-align: center; color: var(--muted); }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .video-link { display: flex; align-items: flex-start; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: white; text-decoration: none; }
+    .video-link:hover { border-color: #9bd5f1; box-shadow: var(--shadow); }
+    .video-icon { flex: 0 0 35px; display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: #e7f5ff; color: #247db3; }
+    .video-link strong { display: block; color: var(--blue-dark); font-size: .88rem; line-height: 1.3; }
+    .video-link small { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+    .cta { padding: 46px 35px; border-radius: 25px; background: #fff; text-align: center; }
+    .cta h2 { margin: 0 0 10px; color: var(--blue-dark); font-size: clamp(1.8rem, 4vw, 2.55rem); }
+    .cta p { max-width: 580px; margin: 0 auto 22px; color: var(--muted); }
+    footer { padding: 27px 0; border-top: 1px solid var(--line); color: #123b68; font-size: .85rem; }
+    body[data-view]:not([data-view="home"]) footer { display: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #286caf; outline-offset: 3px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+    @media (max-width: 850px) {
+      .hero-grid, .notes { grid-template-columns: 1fr; }
+      .hero { padding-top: 58px; }
+      .hero-art { max-width: 650px; }
+      .tracks { grid-template-columns: repeat(2, 1fr); }
+      .lesson-grid { grid-template-columns: repeat(2, 1fr); }
+      .flow-columns { grid-template-columns: 1fr; }
+      .advanced-grid, .video-grid { grid-template-columns: repeat(2, 1fr); }
+      .notes-picture { order: 2; }
+      .notes-picture img { height: 290px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav { min-height: 64px; }
+      .nav { flex-wrap: wrap; padding-top: 8px; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 8px; padding-bottom: 10px; }
+      .nav-links a:not(.nav-cta):not(.nav-ps5) { display: none; }
+      .nav-links .nav-cta { padding: 8px 11px; font-size: .76rem; }
+      .account-button { width: 39px; height: 39px; flex-basis: 39px; }
+      .hero { padding: 48px 0; }
+      .hero-art img { height: 270px; }
+      .floating-note { right: 8px; bottom: 10px; max-width: 180px; }
+      section { padding: 58px 0; }
+      .tracks, .lesson-grid { grid-template-columns: 1fr; }
+      .flow-top { align-items: flex-start; flex-direction: column; }
+      .flow-progress { width: 100%; }
+      .advanced-grid, .video-grid { grid-template-columns: 1fr; }
+      .lesson img { height: 205px; }
+      .note-list { grid-template-columns: 1fr; }
+      .cta { padding: 35px 20px; }
+      .footer-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span>NovaMind AGB</a>
+      <div class="nav-links">
+        <a href="#paths">Learning paths</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#business">Business notes</a>
+        <a class="nav-cta nav-advanced" href="#advanced">Free advanced lessons</a>
+        <a href="#paths" data-filter-link="Games">Games</a>
+        <a class="nav-ps5" href="#safe-games">PS5 games</a>
+        <a class="nav-cta nav-ai" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a>
+        <button class="nav-cta nav-admin" id="admin-button" type="button">Admin</button>
+      </div>
+      <button class="account-button" id="account-button" type="button" aria-label="Open your local profile" title="Local profile">♙</button>
+    </nav>
+  </header>
+  <div class="view-switch wrap" id="view-switch" hidden>
+    <button class="button secondary" id="show-sections" type="button">← Choose another section</button>
+    <span id="active-view-label"></span>
+  </div>
+
+  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <div class="account-dialog-content">
+      <h2 id="account-title">Your learning profile</h2>
+      <p>Choose a profile name to keep your lesson reflections organized on this device.</p>
+      <form id="account-form">
+        <label for="account-name">Profile name</label>
+        <input id="account-name" name="accountName" type="text" maxlength="40" autocomplete="nickname" required placeholder="Enter a name">
+        <p class="account-disclaimer">This is a local profile, not a secure login. Your work is saved only in this browser on this device; it will not sync to another device. Do not enter a password or sensitive information.</p>
+        <div class="account-dialog-actions">
+          <button type="button" id="account-cancel">Cancel</button>
+          <button class="account-save" type="submit">Save profile</button>
+        </div>
+        <p class="account-status" id="account-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+  <dialog class="account-dialog" id="admin-dialog" aria-labelledby="admin-title">
+    <div class="account-dialog-content">
+      <h2 id="admin-title">Admin dashboard</h2>
+      <p>Admin access is not connected yet.</p>
+      <p class="account-disclaimer" role="status">This static website cannot securely verify an admin password or count registered accounts. A Firebase backend with server-side admin authorization is required. No password is stored here; do not enter one until secure sign-in is configured.</p>
+      <p><strong>Registered accounts:</strong> Unavailable until the backend is connected.</p>
+      <div class="account-dialog-actions">
+        <button type="button" id="admin-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="hero" id="home" data-page="home">
+      <div class="hero-grid wrap">
+        <div>
+          <p class="eyebrow">Learn by making</p>
+          <h1>Big ideas. <span>Built by you.</span></h1>
+          <p class="hero-copy">A friendly, practical place to learn AI, create apps and games, and turn a business idea into a real plan. Start small, practice often, and build things you’re proud of.</p>
+          <div class="hero-actions">
+            <a class="button" href="#lessons">Explore all lessons</a>
+            <a class="button secondary" href="#paths">See learning paths</a>
+          </div>
+          <p class="hero-note">Beginner-friendly lessons · Learn at your own pace · Build useful skills</p>
+        </div>
+        <div class="hero-art">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Learner working on a laptop at a bright desk">
+          <div class="floating-note"><span>YOUR NEXT PROJECT</span>From first line of code to first launch 🚀</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="paths" data-page="home">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Choose your starting point</p>
+          <h2>Four paths. One curious mind.</h2>
+          <p>Pick a topic, follow the lessons, and put your new skills into practice with a project.</p>
+        </div>
+        <div class="tracks">
+          <a class="track" href="#lessons" data-filter-link="AI"><span class="track-icon">🧠</span><h3>Code an AI</h3><p>Learn Python basics, data, models, and responsible AI.</p></a>
+          <a class="track" href="#lessons" data-filter-link="Apps"><span class="track-icon">📱</span><h3>Build an app</h3><p>Plan a simple app, design its screens, and bring it to life.</p></a>
+          <a class="track" href="#lessons" data-filter-link="Games"><span class="track-icon">🎮</span><h3>Create a game</h3><p>Explore game loops, movement, levels, and playtesting.</p></a>
+          <a class="track" href="#lessons" data-filter-link="Business"><span class="track-icon">🌱</span><h3>Start a business</h3><p>Test an idea, understand customers, and plan your launch.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="curriculum" id="lessons" data-page="lessons" data-lesson-open="false">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">A guided learning library</p>
+          <h2>30 bite-size lessons to get moving</h2>
+          <p>Each path includes several lessons. Open one to see four teaching parts: detailed notes, a practice task, a knowledge check, and a suggested workflow. Use the previous and next controls to move through the full 30-lesson sequence.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter lessons">
+          <button class="filter" type="button" data-filter="All" aria-pressed="true">All lessons</button>
+          <button class="filter" type="button" data-filter="AI" aria-pressed="false">AI &amp; coding</button>
+          <button class="filter" type="button" data-filter="Apps" aria-pressed="false">Apps</button>
+          <button class="filter" type="button" data-filter="Games" aria-pressed="false">Games</button>
+          <button class="filter" type="button" data-filter="Business" aria-pressed="false">Business</button>
+        </div>
+        <div class="lesson-grid">
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Code displayed on a computer screen" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">01</span></div><h3>Meet your coding toolkit</h3><p>Set up an editor, run a first program, and learn what code does.</p></div></article>
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Electronic circuit board and components" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">02</span></div><h3>Python: values and variables</h3><p>Store words and numbers, then use them in a tiny program.</p></div></article>
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Close-up of colorful programming code" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">03</span></div><h3>Make decisions with code</h3><p>Use conditions to make a program respond to different inputs.</p></div></article>
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1518186233392-c232efbf2373?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Abstract network of connected data points" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">04</span></div><h3>Loops and repeatable tasks</h3><p>Save time by asking your program to repeat an action.</p></div></article>
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Digital globe representing connected information" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">05</span></div><h3>What makes software AI?</h3><p>Meet patterns, examples, and the difference between rules and learning.</p></div></article>
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1527474305487-b87b222841cc?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Data visualization on a screen" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">06</span></div><h3>Prepare a small dataset</h3><p>Organize examples and spot missing or inconsistent information.</p></div></article>
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Robotics and artificial intelligence concept" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">07</span></div><h3>Train and test a tiny model</h3><p>Try a beginner-friendly model and see why examples matter.</p></div></article>
+          <article class="lesson" data-category="AI"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Friendly small robot on a table" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">AI &amp; coding</span><span class="lesson-number">08</span></div><h3>Build AI with care</h3><p>Check for mistakes, protect privacy, and keep people in control.</p></div></article>
+
+          <article class="lesson" data-category="Apps"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Mobile phone showing an app interface" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Apps</span><span class="lesson-number">09</span></div><h3>Find a useful app idea</h3><p>Choose one real problem and describe who needs a solution.</p></div></article>
+          <article class="lesson" data-category="Apps"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="App design wireframes on a computer" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Apps</span><span class="lesson-number">10</span></div><h3>Sketch screens and user flows</h3><p>Map the simplest path from opening your app to completing a task.</p></div></article>
+          <article class="lesson" data-category="Apps"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Smartphone displaying a bright home screen" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Apps</span><span class="lesson-number">11</span></div><h3>Build a simple interface</h3><p>Use clear labels, readable text, and a consistent layout.</p></div></article>
+          <article class="lesson" data-category="Apps"><img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Mobile app on a smartphone held in hand" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Apps</span><span class="lesson-number">12</span></div><h3>Make buttons do something</h3><p>Connect an interaction to an action and show clear feedback.</p></div></article>
+          <article class="lesson" data-category="Apps"><img src="https://images.unsplash.com/photo-1516321310764-8d8e6e4f2e?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Person testing an app on a phone" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Apps</span><span class="lesson-number">13</span></div><h3>Save and retrieve information</h3><p>Learn the basics of app data and choose what should be stored.</p></div></article>
+          <article class="lesson" data-category="Apps"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Colorful design tools and interface sketches" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Apps</span><span class="lesson-number">14</span></div><h3>Test with a real person</h3><p>Observe someone trying your prototype and improve the confusing parts.</p></div></article>
+          <article class="lesson" data-category="Apps"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Analytics dashboard on a laptop" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Apps</span><span class="lesson-number">15</span></div><h3>Polish and share your app</h3><p>Fix rough edges, explain your app, and plan a small release.</p></div></article>
+
+          <article class="lesson" data-category="Games"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Colorful retro arcade game machine" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Games</span><span class="lesson-number">16</span></div><h3>Design a game in one sentence</h3><p>Pick a player goal, a challenge, and a satisfying way to win.</p></div></article>
+          <article class="lesson" data-category="Games"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Game controller ready for a play session" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Games</span><span class="lesson-number">17</span></div><h3>Controls and game feel</h3><p>Make movement predictable, responsive, and fun to learn.</p></div></article>
+          <article class="lesson" data-category="Games"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Gaming setup with a controller and screen" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Games</span><span class="lesson-number">18</span></div><h3>Create a game loop</h3><p>Update the world, read player input, and draw each new frame.</p></div></article>
+          <article class="lesson" data-category="Games"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Immersive digital game world in bright colors" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Games</span><span class="lesson-number">19</span></div><h3>Build a level with a purpose</h3><p>Use space, obstacles, and rewards to teach the next skill.</p></div></article>
+          <article class="lesson" data-category="Games"><img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Hand holding a modern game controller" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Games</span><span class="lesson-number">20</span></div><h3>Score, health, and feedback</h3><p>Give players helpful signals about progress and consequences.</p></div></article>
+          <article class="lesson" data-category="Games"><img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Game console and controller beside a television" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Games</span><span class="lesson-number">21</span></div><h3>Playtest and balance</h3><p>Watch players, note where they struggle, and adjust difficulty.</p></div></article>
+          <article class="lesson" data-category="Games"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Competitive gaming event with large screens" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Games</span><span class="lesson-number">22</span></div><h3>Package your first game</h3><p>Prepare instructions, credits, and a safe way to share your build.</p></div></article>
+
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Small team collaborating around a table" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">23</span></div><h3>Start with a customer problem</h3><p>Describe who you want to help and what they need done.</p></div></article>
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Team planning a project with notes on a board" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">24</span></div><h3>Research your market</h3><p>Talk to potential customers and compare existing alternatives.</p></div></article>
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Business owner reviewing a plan and documents" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">25</span></div><h3>Write a one-page business plan</h3><p>Summarize your customer, offer, channels, costs, and next steps.</p></div></article>
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Calculator and financial papers on a desk" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">26</span></div><h3>Understand your startup numbers</h3><p>Estimate one-time costs, monthly costs, price, and break-even sales.</p></div></article>
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Entrepreneurs discussing their business launch" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">27</span></div><h3>Choose a business structure</h3><p>Learn why local registration, tax, and licensing advice matters.</p></div></article>
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Business team working together in a bright office" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">28</span></div><h3>Find your first customers</h3><p>Choose a simple channel and make a clear, honest offer.</p></div></article>
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Team meeting with planning notes and a laptop" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">29</span></div><h3>Deliver and learn</h3><p>Set expectations, ask for feedback, and improve your offer.</p></div></article>
+          <article class="lesson" data-category="Business"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Business performance charts on a laptop" loading="lazy"><div class="lesson-content"><div class="lesson-meta"><span class="tag">Business</span><span class="lesson-number">30</span></div><h3>Measure progress and grow</h3><p>Track a few useful numbers and grow at a sustainable pace.</p></div></article>
+        </div>
+        <section class="lesson-flow" id="lesson-flow" aria-label="Guided lesson workbook" hidden>
+          <div class="flow-return"><button class="button secondary" id="lesson-back" type="button">← Back to all lessons</button></div>
+          <div class="flow-top">
+            <p class="flow-track" id="flow-track">Guided workbook</p>
+            <div class="flow-progress">
+              <div class="flow-progress-label"><span>Course progress</span><span id="flow-count">Lesson 1 of 30</span></div>
+              <progress id="flow-progress" max="30" value="1" aria-label="Course progress"></progress>
+            </div>
+          </div>
+          <div class="flow-content" id="flow-content" aria-live="polite"></div>
+          <form class="reflection" id="reflection-form">
+            <label id="reflection-label" for="reflection-answer">Your notes and answer</label>
+            <textarea id="reflection-answer" name="reflection" placeholder="Write your answer, decisions, or questions here..."></textarea>
+            <div class="reflection-actions">
+              <button class="button" type="submit">Save my notes</button>
+              <span class="reflection-status" id="reflection-status" role="status">Notes stay in this browser on this device.</span>
+            </div>
+          </form>
+          <div class="flow-nav">
+            <button type="button" id="previous-lesson">← Previous lesson</button>
+            <button type="button" id="next-lesson">Next lesson →</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="advanced-section" id="advanced" data-page="advanced" data-lesson-open="false">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Open learning for everyone</p>
+          <h2>Advanced lessons — free to explore</h2>
+          <p>All lessons and resources on NovaMind AGB are free. Continue with deeper notes, practical ideas, and topic-focused video resources.</p>
+        </div>
+        <p class="advanced-intro">Explore 21 focused modules with an image, deeper concepts, and a practical next step in every lesson.</p>
+        <div class="flow-return" id="advanced-return" hidden><button class="button secondary" id="advanced-back" type="button">← Back to all advanced lessons</button></div>
+        <div class="advanced-grid" id="advanced-grid">
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Advanced Python code on a monitor" loading="lazy"><div class="advanced-card-copy"><h3>1. Python project structure</h3><p>Separate responsibilities so a growing program remains easy to test and maintain.</p><ul><li>Group related behavior into modules and reusable functions.</li><li>Keep configuration separate from logic; use a virtual environment and pinned dependencies.</li><li>Practice: split a script into input, domain logic, and output modules.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Circuit board representing software components" loading="lazy"><div class="advanced-card-copy"><h3>2. Data structures and complexity</h3><p>Choose structures that simplify code and reduce unnecessary work as collections grow.</p><ul><li>Compare list, set, dictionary, and queue use cases.</li><li>Recognize that repeated linear searches can become costly.</li><li>Practice: count word frequencies with a dictionary and explain the choice.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Detailed programming code on a screen" loading="lazy"><div class="advanced-card-copy"><h3>3. Testing and debugging</h3><p>Use repeatable checks to catch regressions and make changes with confidence.</p><ul><li>Use unit tests for isolated logic and integration tests for connected parts.</li><li>Cover normal cases, boundaries, and expected failures.</li><li>Practice: reproduce a bug with a minimal test before fixing it.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1527474305487-b87b222841cc?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Charts showing structured data" loading="lazy"><div class="advanced-card-copy"><h3>4. Data quality and feature leakage</h3><p>Prepare training data so evaluation reflects the actual prediction task.</p><ul><li>Split data before fitting transformations; learn preprocessing from training data only.</li><li>Check duplicates, label quality, class balance, and sampling bias.</li><li>Practice: identify a field that reveals the answer after prediction time.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Connected digital globe representing machine learning data" loading="lazy"><div class="advanced-card-copy"><h3>5. Model evaluation beyond accuracy</h3><p>Choose metrics that reflect the cost of different errors and the needs of users.</p><ul><li>Read a confusion matrix; distinguish precision, recall, and F1.</li><li>Compare results to a simple baseline and inspect meaningful groups.</li><li>Practice: explain when a false positive costs more than a false negative.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="AI robotics concept illustration" loading="lazy"><div class="advanced-card-copy"><h3>6. AI deployment and monitoring</h3><p>A model is one part of a product; deployment also needs monitoring, privacy, and recovery plans.</p><ul><li>Version the model together with its preprocessing steps.</li><li>Monitor drift, quality, latency, and failures without exposing personal data.</li><li>Practice: define a human fallback and rollback trigger for a demo model.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="User interface wireframes on a computer" loading="lazy"><div class="advanced-card-copy"><h3>7. Responsive interface architecture</h3><p>Build interfaces that remain understandable across device sizes and input methods.</p><ul><li>Use semantic landmarks, reusable components, and a content-first layout.</li><li>Design loading, empty, success, and error states deliberately.</li><li>Practice: make a dashboard usable at phone width without hiding key actions.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Smartphone showing an app screen" loading="lazy"><div class="advanced-card-copy"><h3>8. State, events, and component boundaries</h3><p>Good UI state design keeps what users see consistent with their actions.</p><ul><li>Keep one source of truth for changing values.</li><li>Separate state ownership from presentational components.</li><li>Practice: map a form’s idle, submitting, success, and error states.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Mobile app being used on a phone" loading="lazy"><div class="advanced-card-copy"><h3>9. APIs and asynchronous requests</h3><p>Network calls can be slow or fail, so interfaces must handle waiting, invalid responses, and retry decisions.</p><ul><li>Understand request methods, status codes, JSON parsing, and timeouts.</li><li>Validate server responses and show a useful error.</li><li>Practice: design loading and retry behavior for a search request.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Colorful product interface design" loading="lazy"><div class="advanced-card-copy"><h3>10. Accessibility and form design</h3><p>Accessible forms make tasks clearer for keyboard and screen-reader users.</p><ul><li>Associate labels and help text with controls.</li><li>Preserve visible focus and describe errors next to the relevant field.</li><li>Practice: complete a form without a mouse and fix one barrier.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Web application analytics dashboard" loading="lazy"><div class="advanced-card-copy"><h3>11. App security and data boundaries</h3><p>Protecting information starts with collecting less, validating inputs, and keeping secrets out of client code.</p><ul><li>Never put private API keys or credentials in browser JavaScript.</li><li>Use server-side authorization; hiding a button is not access control.</li><li>Practice: map data flows and mark fields you should not collect.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Retro arcade cabinet in a game room" loading="lazy"><div class="advanced-card-copy"><h3>12. Game architecture and state</h3><p>Clear ownership of world state helps prevent tangled behavior as a game grows.</p><ul><li>Separate input, simulation, rendering, and scene transitions.</li><li>Represent modes such as menu, playing, paused, and results explicitly.</li><li>Practice: draw a state diagram and define valid transitions.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Game controller ready for testing" loading="lazy"><div class="advanced-card-copy"><h3>13. Physics and collision tuning</h3><p>Collision rules should feel consistent and match a game’s scale and movement.</p><ul><li>Choose update timing deliberately and understand tunneling at high speed.</li><li>Use simple collision shapes where they match the artwork.</li><li>Practice: test edges, corners, and fast movement with repeatable cases.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Gaming setup displaying a game" loading="lazy"><div class="advanced-card-copy"><h3>14. NPC behavior and pathfinding</h3><p>Start with simple, explainable state machines before adding complex algorithms.</p><ul><li>Define states such as idle, patrol, investigate, and return.</li><li>Use waypoints or grid pathfinding; handle unreachable destinations.</li><li>Practice: add cues that explain why an NPC changed behavior.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Immersive digital game environment" loading="lazy"><div class="advanced-card-copy"><h3>15. Level pacing and difficulty curves</h3><p>Progression can alternate learning, mastery, and recovery instead of raising pressure without purpose.</p><ul><li>Teach a mechanic safely before combining it with known skills.</li><li>Use checkpoints and optional challenges for different play styles.</li><li>Practice: graph challenge across five level beats and revise a sharp spike.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Hands holding a modern game controller" loading="lazy"><div class="advanced-card-copy"><h3>16. Game performance and release QA</h3><p>Measure first, optimize the actual bottleneck, and test a clean build.</p><ul><li>Profile frame time, memory, and asset loading on target hardware.</li><li>Check save/load, pause, window resizing, and controller disconnect behavior.</li><li>Practice: create a release checklist and record one performance test.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Founders collaborating around a table" loading="lazy"><div class="advanced-card-copy"><h3>17. Customer discovery interviews</h3><p>Reduce uncertainty by learning about real behavior instead of selling too early.</p><ul><li>Ask about the last time the problem occurred and what the person did.</li><li>Listen for frequency, workarounds, stakes, and decision makers.</li><li>Practice: separate interview evidence from your assumptions.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Team planning a business strategy" loading="lazy"><div class="advanced-card-copy"><h3>18. Value proposition and business model</h3><p>A business model explains how value is created, delivered, and sustained.</p><ul><li>Map customer segments, problem, offer, channels, key costs, and revenue.</li><li>Test willingness to pay with low-risk experiments, not compliments alone.</li><li>Practice: state one assumption that could invalidate your offer.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Business owner reviewing planning documents" loading="lazy"><div class="advanced-card-copy"><h3>19. Unit economics and cash runway</h3><p>Sales can still strain cash if delivery costs or payment timing are misunderstood.</p><ul><li>Estimate contribution margin and separate fixed from variable costs.</li><li>Model conservative, expected, and optimistic cash-flow scenarios.</li><li>Practice: see how slower customer payments change your cash buffer.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Financial planning with calculator and notes" loading="lazy"><div class="advanced-card-copy"><h3>20. Marketing experiments and sales funnel</h3><p>Measure the path from awareness to a customer outcome, then improve its weakest step.</p><ul><li>Define qualified lead, conversion, repeat purchase, and measurement period.</li><li>Estimate acquisition cost using attributable spend and customers acquired.</li><li>Practice: write one ethical experiment with a clear success threshold.</li></ul></div></article>
+          <article class="advanced-card"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=760&amp;q=80" alt="Small business team preparing a launch" loading="lazy"><div class="advanced-card-copy"><h3>21. Operations and responsible growth</h3><p>Growth adds process, support, and legal duties; confirm local requirements before taking payments or hiring.</p><ul><li>Document delivery steps, customer support, refunds, and records.</li><li>Check local registration, tax, licenses, privacy, and employment obligations.</li><li>Practice: make a risk register with an owner and review date.</li></ul></div></article>
+        </div>
+        <div class="advanced-videos">
+          <h3>Free topic-focused video resources</h3>
+          <p>These links open free YouTube search results for related tutorials; video availability and results may change.</p>
+          <div class="video-grid">
+            <a class="video-link" href="https://www.youtube.com/results?search_query=advanced+Python+project+structure+testing+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Python projects, modules &amp; tests</strong><small>Supports lessons 1–3</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=machine+learning+data+leakage+precision+recall+evaluation" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Data preparation &amp; model evaluation</strong><small>Supports lessons 4–6</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=responsive+web+design+semantic+HTML+accessibility+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Responsive design &amp; accessible forms</strong><small>Supports lessons 7 and 10</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=JavaScript+state+events+components+beginner+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>JavaScript state &amp; component design</strong><small>Supports lesson 8</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=REST+API+fetch+async+await+error+handling+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>APIs, async requests &amp; error handling</strong><small>Supports lesson 9</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=web+application+security+client+server+authorization+secrets" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>App data safety &amp; authorization basics</strong><small>Supports lesson 11</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=Godot+game+architecture+state+machine+physics+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Game state, physics &amp; NPC behavior</strong><small>Supports lessons 12–14</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=game+level+design+pacing+playtesting+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Level design, difficulty &amp; playtesting</strong><small>Supports lessons 15–16</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=startup+customer+discovery+interviews+value+proposition" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Customer discovery &amp; value proposition</strong><small>Supports lessons 17–18</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=small+business+unit+economics+cash+flow+forecast+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Unit economics &amp; cash-flow forecasting</strong><small>Supports lesson 19</small></span></a>
+            <a class="video-link" href="https://www.youtube.com/results?search_query=marketing+funnel+customer+acquisition+small+business+tutorial" target="_blank" rel="noopener noreferrer"><span class="video-icon" aria-hidden="true">▶</span><span><strong>Marketing experiments &amp; responsible growth</strong><small>Supports lessons 20–21</small></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business" data-page="business">
+      <div class="wrap notes">
+        <div class="notes-picture"><img src="https://images.unsplash.com/photo-1523952578875-8d9bce2ee75f?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Notebook, laptop, and coffee ready for business planning" loading="lazy"></div>
+        <div class="notes-copy">
+          <p class="eyebrow">Your startup field notes</p>
+          <h2>Turn a good idea into a first step.</h2>
+          <p>Use these essentials as a starting point for your own research. Requirements vary by location and industry, so confirm legal, tax, and licensing details with trusted local professionals.</p>
+          <ul class="note-list">
+            <li>Customer interviews and problem validation</li>
+            <li>Value proposition and simple business model</li>
+            <li>Competitor and market research</li>
+            <li>Basic budget, pricing, and cash-flow forecast</li>
+            <li>Marketing, sales, and customer care</li>
+            <li>Registration, tax, permits, and record keeping</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="safe-games" data-page="safe-games" aria-label="Safe game downloads">
+      <div class="wrap">
+        <div class="safe-games">
+          <h3>Get and install PS5 games safely</h3>
+          <p>NovaMind AGB can’t provide pirated game repacks, torrents, or instructions for installing unauthorized copies. For legitimate games, use the <a href="https://store.playstation.com/" target="_blank" rel="noopener noreferrer">official PlayStation Store</a> or an authorized retailer. Digital games: sign in on your PS5, open Game Library, choose a purchased title, and select Download. Disc games: insert the disc and follow the on-screen prompts; keep the disc in the console to play. Use the console’s Settings to check for game and system updates. For game-development lessons, use original or properly licensed assets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-page="home">
+      <div class="wrap cta">
+        <h2>Your first project can start today.</h2>
+        <p>Choose one lesson, try the activity, and keep building. Progress comes from making, testing, and learning as you go.</p>
+        <a class="button" href="#lessons">Pick a lesson</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span class="brand">NovaMind AGB</span>
+      <span>Learn thoughtfully. Build responsibly. © <span id="year"></span></span>
+      <a class="button secondary" href="vscode://file/C:/Users/Kalungi%20Issah/Desktop/New%20folder%20(12)/index.html" title="Open this site's local HTML file in Visual Studio Code">Edit in VS Code</a>
+    </div>
+  </footer>
+  <dialog class="loading-overlay" id="loading-overlay" role="status" aria-live="polite" aria-label="Loading content">
+    <div class="loading-panel"><span class="loading-dots" aria-hidden="true"></span><span id="loading-message">Loading your section...</span></div>
+  </dialog>
+  <script>
+    const filterButtons = document.querySelectorAll(".filter");
+    const lessons = document.querySelectorAll(".lesson");
+    const lessonFlow = document.querySelector("#lesson-flow");
+    const flowContent = document.querySelector("#flow-content");
+    const flowTrack = document.querySelector("#flow-track");
+    const flowCount = document.querySelector("#flow-count");
+    const flowProgress = document.querySelector("#flow-progress");
+    const reflectionForm = document.querySelector("#reflection-form");
+    const reflectionAnswer = document.querySelector("#reflection-answer");
+    const reflectionStatus = document.querySelector("#reflection-status");
+    const previousLesson = document.querySelector("#previous-lesson");
+    const nextLesson = document.querySelector("#next-lesson");
+    const accountButton = document.querySelector("#account-button");
+    const accountDialog = document.querySelector("#account-dialog");
+    const adminButton = document.querySelector("#admin-button");
+    const adminDialog = document.querySelector("#admin-dialog");
+    const accountForm = document.querySelector("#account-form");
+    const accountNameInput = document.querySelector("#account-name");
+    const accountStatus = document.querySelector("#account-status");
+    const profileStorageKey = "novamind-agb-active-profile";
+    const pageSections = document.querySelectorAll("main > section[data-page]");
+    const lessonsSection = document.querySelector("#lessons");
+    const advancedSection = document.querySelector("#advanced");
+    const advancedGrid = document.querySelector("#advanced-grid");
+    const advancedCards = document.querySelectorAll(".advanced-card");
+    const advancedReturn = document.querySelector("#advanced-return");
+    const viewSwitch = document.querySelector("#view-switch");
+    const activeViewLabel = document.querySelector("#active-view-label");
+    const loadingOverlay = document.querySelector("#loading-overlay");
+    const loadingMessage = document.querySelector("#loading-message");
+    const reflectionCache = new Map();
+    let activeLessonIndex = -1;
+    let activeProfile = null;
+    const viewLabels = {
+      home: "Choose a learning section",
+      lessons: "Lessons",
+      advanced: "Free advanced lessons",
+      business: "Business notes",
+      "safe-games": "PS5 game guidance"
+    };
+    const hashViews = {
+      home: "home",
+      paths: "home",
+      lessons: "lessons",
+      advanced: "advanced",
+      business: "business",
+      "safe-games": "safe-games"
+    };
+
+    function showLoading(label) {
+      loadingMessage.textContent = `Loading ${label || "your selection"}...`;
+      if (!loadingOverlay.open) loadingOverlay.showModal();
+    }
+
+    function hideLoading() {
+      if (loadingOverlay.open) loadingOverlay.close();
+    }
+
+    function showPage(view, category = "All") {
+      if (activeLessonIndex >= 0 && !lessonFlow.hidden) saveReflection(false);
+      pageSections.forEach((section) => {
+        section.hidden = section.dataset.page !== view;
+      });
+      document.body.dataset.view = view;
+      viewSwitch.hidden = view === "home";
+      activeViewLabel.textContent = viewLabels[view] || "";
+      lessonsSection.dataset.lessonOpen = "false";
+      lessonFlow.hidden = true;
+      activeLessonIndex = -1;
+      advancedSection.dataset.lessonOpen = "false";
+      advancedGrid.classList.remove("single-lesson");
+      advancedCards.forEach((card) => { card.hidden = false; });
+      advancedReturn.hidden = true;
+      if (view === "lessons") showLessons(category);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function viewForHash(hash) {
+      return hashViews[hash.replace(/^#/, "")] || "home";
+    }
+
+    function routeFromHash() {
+      showPage(viewForHash(window.location.hash));
+    }
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (button && !button.disabled) {
+        if (button.dataset.loadingReplay === "true") {
+          delete button.dataset.loadingReplay;
+          return;
+        }
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showLoading(button.textContent.trim());
+        window.setTimeout(() => {
+          hideLoading();
+          button.dataset.loadingReplay = "true";
+          button.click();
+        }, 420);
+        return;
+      }
+
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const filter = link.dataset.filterLink;
+      const destination = filter ? "lessons" : link.getAttribute("href").slice(1);
+      const view = filter ? "lessons" : (hashViews[destination] || "home");
+      const hash = filter ? "lessons" : destination;
+      showLoading(link.textContent.trim());
+      window.setTimeout(() => {
+        showPage(view, filter || "All");
+        if (window.location.hash !== `#${hash}`) {
+          window.history.pushState({ view }, "", `#${hash}`);
+        }
+        hideLoading();
+      }, 420);
+    }, true);
+
+    window.addEventListener("popstate", routeFromHash);
+
+    const lessonPlans = [
+      { title: "Meet your coding toolkit", track: "AI & coding · Foundations", overview: "A program is a set of precise instructions. A code editor helps you write those instructions, while a runtime or interpreter executes them and reports errors.", concepts: ["Use Python 3 and a code editor or browser-based Python environment.", "Run a tiny script such as print('Hello, world!') and distinguish source code from its output.", "Read error messages from the bottom upward; note the file, line, and error type."], exercise: "Create a script that prints your name, a project goal, and one question you want your program to answer.", check: "What is the difference between writing a program and running it?" },
+      { title: "Python: values and variables", track: "AI & coding · Foundations", overview: "Variables bind readable names to values. Python has types such as str, int, float, and bool; choosing and checking types prevents surprising operations.", concepts: ["Assign values with name = value; use descriptive snake_case names.", "Use type(value) to inspect a value and convert carefully with int(), float(), or str().", "Format output with f-strings, for example f'Hello, {name}'."], exercise: "Store a learner name and two quiz scores, calculate the average, and print a formatted result. What should happen if a score is missing?", check: "Which types should represent a person's name, a score, and whether a task is complete?" },
+      { title: "Make decisions with code", track: "AI & coding · Foundations", overview: "Conditionals choose which block runs. Comparisons produce booleans, and elif handles additional cases. Clear boundaries matter when values can be equal to a threshold.", concepts: ["Use if, elif, and else with consistent indentation.", "Compare with ==, !=, <, <=, >, and >=; use and/or/not for boolean logic.", "Test boundary values, not just typical values, to catch off-by-one mistakes."], exercise: "Write a score-to-feedback decision: below 50 needs practice, 50–79 is progressing, and 80 or above is ready. Test 49, 50, 79, and 80.", check: "Why should you test values exactly at each decision boundary?" },
+      { title: "Loops and repeatable tasks", track: "AI & coding · Foundations", overview: "Loops repeat work over collections or until a condition changes. Prefer for loops when the number of items is known; use while loops with a clear exit condition.", concepts: ["Iterate through lists with for item in items.", "Use range(n) for a known number of repetitions.", "Prevent infinite while loops by ensuring their condition can eventually become false."], exercise: "Given a list of five daily study minutes, calculate the total and average using a loop. Add a guard for an empty list.", check: "When is a for loop clearer than a while loop?" },
+      { title: "What makes software AI?", track: "AI & coding · AI concepts", overview: "Traditional software follows explicit rules. Machine-learning systems fit patterns from example data, then use those patterns to make predictions; they do not automatically understand meaning.", concepts: ["Separate input data, model, prediction, and a decision made by a person or program.", "Use a simple classification example, such as sorting labeled plant observations.", "A prediction is uncertain; evaluate errors and do not treat a model output as fact."], exercise: "Describe a useful prediction task. Name its input, predicted output, who benefits, and one mistake that could cause harm.", check: "How is a learned model different from a list of hand-written if statements?" },
+      { title: "Prepare a small dataset", track: "AI & coding · AI concepts", overview: "Data quality often matters more than model complexity. A dataset should have consistent fields, meaningful labels, appropriate permissions, and examples that represent the intended use.", concepts: ["Inspect columns, missing values, duplicates, units, and label consistency.", "Keep a data dictionary describing each field and how it was collected.", "Avoid sensitive personal data unless there is a clear lawful need and strong safeguards."], exercise: "Design a tiny table for a harmless prediction task. List its columns, valid values, one quality check, and one privacy risk.", check: "Why can inconsistent labels make a model learn the wrong pattern?" },
+      { title: "Train and test a tiny model", track: "AI & coding · AI concepts", overview: "Training adjusts model parameters using examples. A separate test set estimates performance on unseen data; evaluating on training examples alone gives an overly optimistic result.", concepts: ["Split examples into training and test sets before fitting.", "Compare a model with a simple baseline, such as always predicting the most common class.", "Check multiple metrics: accuracy can hide poor performance on rare classes."], exercise: "Sketch a train/test workflow for your chosen dataset. Explain what result would convince you the model is not useful yet.", check: "Why should test examples remain unseen during training and model selection?" },
+      { title: "Build AI with care", track: "AI & coding · Responsible AI", overview: "Responsible systems define limits, protect data, and provide human review where decisions matter. Measure performance across relevant groups and plan how to handle uncertain or incorrect outputs.", concepts: ["Collect only necessary data and explain its use.", "Set a confidence or escalation rule for cases the model should not decide.", "Document limitations, monitor errors, and provide a way to correct mistakes."], exercise: "Write three safety rules for your AI idea: data you will avoid, cases it should escalate, and how a user can report an error.", check: "What should a system do when its prediction is uncertain or affects an important decision?" },
+      { title: "Find a useful app idea", track: "Apps · Product design", overview: "Strong beginner apps solve one specific problem for a defined user. Validate the problem before building: a short conversation or paper prototype is cheaper than coding the wrong feature.", concepts: ["Describe the user, situation, current workaround, and unmet need.", "Separate the problem from your proposed solution.", "Choose one measurable outcome for a minimum viable prototype."], exercise: "Write a one-sentence problem statement and interview three people who might have it. Record what surprised you without collecting private details.", check: "What evidence would show that people need this solution rather than merely liking the idea?" },
+      { title: "Sketch screens and user flows", track: "Apps · Product design", overview: "A user flow maps screens and decisions from an entry point to a task's completion. Wireframes focus on hierarchy and behavior before decoration.", concepts: ["Choose one primary task and draw the shortest useful path.", "Mark empty, loading, success, and error states.", "Check that the user can recover, go back, or cancel at sensible points."], exercise: "Sketch a three-screen flow for your app. Label each screen's purpose and one action the user can take.", check: "Which error or empty state would make your flow confusing if you forgot to design it?" },
+      { title: "Build a simple interface", track: "Apps · Interface design", overview: "A usable interface uses semantic structure, consistent spacing, readable contrast, and controls that communicate their purpose. Start with a small responsive layout.", concepts: ["Use headings in logical order and labels connected to form controls.", "Keep buttons for actions and links for navigation.", "Check keyboard focus, contrast, text scaling, and narrow-screen layout."], exercise: "Build a page with a heading, labeled text input, submit button, and visible result area. Test it using only the keyboard.", check: "How can semantic HTML make an interface easier to use with assistive technology?" },
+      { title: "Make buttons do something", track: "Apps · Interaction", overview: "An interaction connects a user event to a predictable state change. Validate inputs, show progress or confirmation, and prevent accidental repeated submissions.", concepts: ["Attach an event handler to the intended control.", "Keep UI state in one clear place and update the interface from that state.", "Handle blank or invalid input with actionable feedback."], exercise: "Add a button that takes a typed task and adds it to a visible list. Handle blank input and clear the field after success.", check: "What feedback tells a user that an action succeeded or needs correction?" },
+      { title: "Save and retrieve information", track: "Apps · Data basics", overview: "Choose storage based on the data and threat model. Browser local storage is convenient for a small personal prototype but is not encrypted, shared, or suitable for secrets.", concepts: ["Separate data shape from presentation; use stable identifiers for records.", "Validate data when reading it because saved content may be missing or outdated.", "Never store passwords, payment details, or sensitive personal information in local storage."], exercise: "For a personal reading-list prototype, define the fields each item needs and explain what should happen if saved data cannot be read.", check: "What types of information should never be stored in plain browser local storage?" },
+      { title: "Test with a real person", track: "Apps · Testing", overview: "Usability testing checks whether people can complete a task, not whether they praise the design. Give a neutral task, observe silently, and record friction without blaming the participant.", concepts: ["Ask for consent and avoid collecting unnecessary personal information.", "Observe completion, hesitation, errors, and requests for help.", "Fix repeated high-impact issues before adding optional features."], exercise: "Ask one person to complete a task in your prototype. Note one success, one point of confusion, and one change you will try.", check: "Why is observing behavior often more useful than asking whether someone likes the design?" },
+      { title: "Polish and share your app", track: "Apps · Release", overview: "A small release still needs quality checks: input validation, responsive layout, clear attribution, and a known support path. Ship a narrow feature set and gather feedback before expanding.", concepts: ["Test main flows and common failure cases on more than one screen size.", "Remove debug content and check links, labels, and error messages.", "Explain what the app does, what it does not do, and how feedback is handled."], exercise: "Create a release checklist with five checks and ask a tester to try the latest build before sharing it.", check: "What is one reason to delay a release even when the main screen appears to work?" },
+      { title: "Design a game in one sentence", track: "Games · Design", overview: "A game concept combines a player goal, meaningful actions, constraints, and feedback. A small core loop is easier to prototype and tune than a large feature list.", concepts: ["Write the loop as action → outcome → new choice.", "Identify the skill the player practices and how challenge increases.", "Set a win, loss, or stopping condition that players can understand."], exercise: "Describe your game in one sentence, then write its core loop in three steps. Remove any feature that does not support that loop.", check: "What repeated choice or action makes your game engaging?" },
+      { title: "Controls and game feel", track: "Games · Mechanics", overview: "Responsive controls make the relationship between input and outcome learnable. Tune acceleration, friction, jump timing, and input buffering in small increments, then observe playtests.", concepts: ["Map each control to a clear action and show the mapping before play.", "Separate movement rules from visual effects so tuning is easier.", "Test different input timing and accessible alternatives where practical."], exercise: "Prototype one movement mechanic. Change one parameter at a time and record how it affects control and comfort.", check: "Why is changing one movement variable at a time helpful during tuning?" },
+      { title: "Create a game loop", track: "Games · Programming", overview: "A game loop repeatedly reads input, updates simulation, and renders the world. Time-based movement should use elapsed time rather than assuming every device draws frames at the same speed.", concepts: ["Separate input handling, state update, and drawing.", "Use delta time for movement so speed is consistent across frame rates.", "Clamp unusually large time steps after a pause to avoid unstable jumps."], exercise: "Draw pseudocode for a loop that reads input, updates a player position using delta time, checks collisions, and draws the scene.", check: "What bug can occur if movement is based only on pixels per frame?" },
+      { title: "Build a level with a purpose", track: "Games · Level design", overview: "A level teaches mechanics through safe experiments before combining them under pressure. Landmarks, pacing, and clear sightlines help players understand where to go and why.", concepts: ["Introduce one mechanic, let the player practice, then combine it with a known mechanic.", "Use visual cues consistently and avoid decoration that hides important hazards.", "Balance challenge with recovery points and meaningful rewards."], exercise: "Plan a three-room level: teach a mechanic, let players practice it, then test mastery. Label the cue and recovery point in each room.", check: "How can level order teach a mechanic without a long tutorial?" },
+      { title: "Score, health, and feedback", track: "Games · Systems", overview: "Game state tracks values such as score, health, and timers. Feedback should explain what changed and why; avoid rewarding behavior that undermines the game's intended goal.", concepts: ["Define each variable, its range, and the events that change it.", "Keep rules in update logic and display values from current state.", "Test edge cases such as zero health, max score, and simultaneous events."], exercise: "Create a small state table for health and score. Define what happens when health reaches zero and when the player earns a point.", check: "Why should the interface explain the cause of an important state change?" },
+      { title: "Playtest and balance", track: "Games · Testing", overview: "Balance is about choices and player experience, not making every option numerically identical. Playtest with representative players and change one variable at a time so results are interpretable.", concepts: ["Set a question before each test, such as whether players notice a clue.", "Record attempts, completion time, confusion, and player comments with consent.", "Compare outcomes across play styles and keep a change log."], exercise: "Run a short playtest with a clear task. Identify the most repeated obstacle and propose one measurable adjustment.", check: "How will you tell whether a balance change improved the experience rather than just making it easier?" },
+      { title: "Package your first game", track: "Games · Release", overview: "A shareable build needs clear setup instructions, controls, credits, and tested files. Only include assets you created or have permission to redistribute.", concepts: ["Test a clean copy on a different account or device if possible.", "Include version, controls, known issues, and attribution.", "Share builds through reputable platforms and scan downloads with standard security tools."], exercise: "Draft a readme for your game with its purpose, controls, version, credits, and one known limitation.", check: "What must you verify before redistributing an image, font, sound, or code library?" },
+      { title: "Start with a customer problem", track: "Business · Validate", overview: "A business creates value for a customer and receives enough value in return to continue. Start by learning about the customer's current workflow and pain points before pitching a solution.", concepts: ["Define a specific customer segment and situation.", "Ask open questions about recent behavior, not hypothetical willingness to buy.", "Look for repeated problems, existing workarounds, and the cost of the status quo."], exercise: "Prepare five neutral interview questions and speak with three potential customers. Summarize patterns without recording identifying details.", check: "Why is asking about a recent real experience better than asking whether someone likes your idea?" },
+      { title: "Research your market", track: "Business · Research", overview: "Market research combines customer evidence, competitor analysis, and realistic demand estimates. Distinguish total theoretical demand from the reachable segment you can serve initially.", concepts: ["List direct competitors and substitutes, including doing nothing.", "Compare audience, pricing, distribution, strengths, and visible gaps.", "Use more than one evidence source and label assumptions clearly."], exercise: "Create a competitor table with three alternatives and compare their audience, price, and one customer review theme.", check: "What makes an early market-size estimate an assumption rather than a fact?" },
+      { title: "Write a one-page business plan", track: "Business · Plan", overview: "A concise plan is a decision document, not a promise. It connects a target customer, problem, offer, revenue model, route to market, costs, risks, and a near-term test.", concepts: ["State the customer and value proposition in plain language.", "Explain how customers discover, buy, receive, and get support for the offer.", "List key assumptions, risks, and the cheapest experiment to test each one."], exercise: "Draft one page covering customer, problem, offer, pricing hypothesis, sales channel, top three costs, and your next 30-day test.", check: "Which assumption, if wrong, would most change your plan?" },
+      { title: "Understand your startup numbers", track: "Business · Finance", overview: "Cash flow and profit are different: revenue may be earned before cash arrives, and costs can occur before sales. Forecast conservatively and separate one-time setup costs from recurring expenses.", concepts: ["Estimate fixed costs, variable cost per sale, price, and monthly volume.", "Contribution per sale = price minus variable cost; break-even units approximate fixed costs divided by contribution per sale.", "Include timing, taxes, refunds, and a contingency; treat estimates as assumptions."], exercise: "Build a simple monthly forecast with three sales-volume scenarios. Mark every estimate you still need to verify.", check: "If contribution per sale is zero or negative, what does that imply about your pricing or costs?" },
+      { title: "Choose a business structure", track: "Business · Operations", overview: "Legal structures affect liability, taxes, reporting, and ownership, and rules differ by jurisdiction. Do not select one from a generic online checklist; confirm requirements with official local sources or a qualified adviser.", concepts: ["Identify where the business operates and whether the activity needs permits or professional licensing.", "Separate personal and business records and keep receipts and contracts organized.", "Check tax registration, consumer protection, privacy, and employment obligations as relevant."], exercise: "Make a local research checklist: business registration office, tax authority, relevant permit agency, and a qualified adviser to consult.", check: "Why can the same business structure have different requirements in different places?" },
+      { title: "Find your first customers", track: "Business · Marketing", overview: "Early marketing should make a specific promise to a specific audience through a channel they already use. Track qualified conversations and conversions, not only views or likes.", concepts: ["Write a clear offer that states who it helps, the outcome, and the next step.", "Choose one low-cost channel and measure responses over a defined period.", "Avoid misleading claims; collect contact details only with permission and handle them responsibly."], exercise: "Draft two honest versions of your offer and identify one channel where your target customers already look for help.", check: "Which metric would show real interest better than raw page views?" },
+      { title: "Deliver and learn", track: "Business · Customer care", overview: "Reliable delivery and responsive support create trust and referrals. Set expectations about scope, price, timing, revisions, and refunds before work begins, then use feedback to improve the process.", concepts: ["Document what is included and excluded in the offer.", "Use a repeatable delivery checklist and communicate delays early.", "Ask for specific feedback after delivery and protect customer information."], exercise: "Draft a simple order-to-delivery checklist and a polite message for handling a delay or a reasonable complaint.", check: "How can clear scope prevent misunderstandings for both the customer and the business?" },
+      { title: "Measure progress and grow", track: "Business · Improvement", overview: "Growth is useful only when the business can deliver quality and remain financially healthy. Choose a small set of metrics tied to the business model and review them on a consistent cadence.", concepts: ["Track a leading indicator, such as qualified inquiries, and a result, such as repeat purchases.", "Check margin, cash runway, customer retention, and quality as appropriate.", "Run small experiments and scale only when results are repeatable and operations can support demand."], exercise: "Choose three weekly metrics, define how each is calculated, and set one threshold that would prompt you to investigate rather than react automatically.", check: "Why should a business check delivery capacity and cash flow before increasing marketing spend?" }
+    ];
+
+    const profileReflectionKey = (profile, index) =>
+      `novamind-agb-profile-${encodeURIComponent(profile.toLowerCase())}-reflection-${index + 1}`;
+    const reflectionKey = (index) => activeProfile
+      ? profileReflectionKey(activeProfile, index)
+      : `novamind-agb-reflection-${index + 1}`;
+
+    function renderProfileButton() {
+      accountButton.textContent = activeProfile ? activeProfile.charAt(0).toUpperCase() : "♙";
+      accountButton.title = activeProfile ? `Local profile: ${activeProfile}` : "Set up a local profile";
+      accountButton.setAttribute(
+        "aria-label",
+        activeProfile ? `Open local profile for ${activeProfile}` : "Set up your local profile"
+      );
+    }
+
+    function saveReflection(showConfirmation) {
+      if (activeLessonIndex < 0) return;
+      const key = reflectionKey(activeLessonIndex);
+      const answer = reflectionAnswer.value;
+      reflectionCache.set(key, answer);
+      try {
+        localStorage.setItem(key, answer);
+        reflectionStatus.textContent = showConfirmation ? "Saved on this device." : "Your latest notes are saved.";
+      } catch (error) {
+        reflectionStatus.textContent = "Browser storage is unavailable; notes are kept only until this page is closed.";
+      }
+    }
+
+    function openLesson(index, persistCurrent = true) {
+      if (persistCurrent && activeLessonIndex >= 0) saveReflection(false);
+      activeLessonIndex = index;
+      const plan = lessonPlans[index];
+      const article = lessons[index];
+      const number = article.querySelector(".lesson-number").textContent;
+      const savedKey = reflectionKey(index);
+      let savedAnswer = reflectionCache.get(savedKey) || "";
+      let storageUnavailable = false;
+
+      try {
+        savedAnswer = localStorage.getItem(savedKey) || savedAnswer;
+      } catch (error) {
+        storageUnavailable = true;
+      }
+
+      flowTrack.textContent = plan.track;
+      flowCount.textContent = `Lesson ${index + 1} of ${lessonPlans.length}`;
+      flowProgress.value = index + 1;
+      flowContent.innerHTML = `
+        <h3>${number}. ${plan.title}</h3>
+        <p class="flow-intro">${plan.overview}</p>
+        <div class="flow-columns">
+          <div class="flow-note"><h4>Detailed notes</h4><ul>${plan.concepts.map((item) => `<li>${item}</li>`).join("")}</ul></div>
+          <div class="flow-note"><h4>Practice task</h4><p>${plan.exercise}</p></div>
+          <div class="flow-note"><h4>Check your understanding</h4><p>${plan.check}</p></div>
+          <div class="flow-note"><h4>Suggested workflow</h4><ol><li>Read the notes and identify unfamiliar terms.</li><li>Try the task in a small, safe example.</li><li>Write what worked, what failed, and your next question.</li></ol></div>
+        </div>`;
+      reflectionAnswer.value = savedAnswer;
+      reflectionStatus.textContent = storageUnavailable
+        ? "Browser storage is unavailable; notes are kept only until this page is closed."
+        : activeProfile
+          ? `Notes are saved under ${activeProfile} on this device.`
+          : "Notes stay in this browser on this device.";
+      previousLesson.disabled = index === 0;
+      nextLesson.disabled = index === lessonPlans.length - 1;
+      lessonsSection.dataset.lessonOpen = "true";
+      lessonFlow.hidden = false;
+      lessonFlow.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function showLessons(category) {
+      lessons.forEach((lesson) => {
+        lesson.hidden = category !== "All" && lesson.dataset.category !== category;
+      });
+      filterButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+      });
+    }
+
+    function openAdvancedLesson(index) {
+      advancedSection.dataset.lessonOpen = "true";
+      advancedCards.forEach((card, cardIndex) => {
+        card.hidden = cardIndex !== index;
+      });
+      advancedGrid.classList.add("single-lesson");
+      advancedReturn.hidden = false;
+      advancedSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => showLessons(button.dataset.filter));
+    });
+
+    lessons.forEach((lesson, index) => {
+      const openButton = document.createElement("button");
+      openButton.className = "lesson-open";
+      openButton.type = "button";
+      openButton.textContent = "Open detailed lesson →";
+      openButton.addEventListener("click", () => openLesson(index));
+      lesson.querySelector(".lesson-content").append(openButton);
+    });
+
+    advancedCards.forEach((card, index) => {
+      const openButton = document.createElement("button");
+      openButton.className = "lesson-open";
+      openButton.type = "button";
+      openButton.textContent = "Open advanced lesson →";
+      openButton.addEventListener("click", () => openAdvancedLesson(index));
+      card.querySelector(".advanced-card-copy").append(openButton);
+    });
+
+    document.querySelector("#lesson-back").addEventListener("click", () => {
+      saveReflection(false);
+      lessonsSection.dataset.lessonOpen = "false";
+      lessonFlow.hidden = true;
+      activeLessonIndex = -1;
+      lessonsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.querySelector("#advanced-back").addEventListener("click", () => {
+      advancedSection.dataset.lessonOpen = "false";
+      advancedCards.forEach((card) => { card.hidden = false; });
+      advancedGrid.classList.remove("single-lesson");
+      advancedReturn.hidden = true;
+      advancedSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.querySelector("#show-sections").addEventListener("click", () => {
+      showPage("home");
+      window.history.pushState({ view: "home" }, "", "#home");
+    });
+
+    try {
+      activeProfile = localStorage.getItem(profileStorageKey) || null;
+    } catch (error) {
+      accountStatus.textContent = "Browser storage is unavailable; a profile cannot be saved on this device.";
+    }
+    renderProfileButton();
+
+    accountButton.addEventListener("click", () => {
+      accountNameInput.value = activeProfile || "";
+      accountStatus.textContent = "Profile names are used only to organize saved work in this browser.";
+      if (!accountDialog.open) accountDialog.showModal();
+      accountNameInput.focus();
+    });
+    adminButton.addEventListener("click", () => {
+      if (!adminDialog.open) adminDialog.showModal();
+    });
+    document.querySelector("#admin-close").addEventListener("click", () => adminDialog.close());
+    document.querySelector("#account-cancel").addEventListener("click", () => accountDialog.close());
+    accountForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const profileName = accountNameInput.value.trim();
+      if (!profileName) {
+        accountStatus.textContent = "Enter a profile name to continue.";
+        accountNameInput.focus();
+        return;
+      }
+
+      if (activeLessonIndex >= 0) saveReflection(false);
+      const previousProfile = activeProfile;
+      try {
+        if (!previousProfile) {
+          for (let index = 0; index < lessons.length; index += 1) {
+            const existingNotes = localStorage.getItem(`novamind-agb-reflection-${index + 1}`);
+            const newProfileKey = profileReflectionKey(profileName, index);
+            if (existingNotes !== null && localStorage.getItem(newProfileKey) === null) {
+              localStorage.setItem(newProfileKey, existingNotes);
+            }
+          }
+        }
+        localStorage.setItem(profileStorageKey, profileName);
+        activeProfile = profileName;
+        renderProfileButton();
+        if (activeLessonIndex >= 0) openLesson(activeLessonIndex, false);
+        accountStatus.textContent = `Profile ${profileName} is saved on this device.`;
+        accountDialog.close();
+      } catch (error) {
+        accountStatus.textContent = "Could not save this profile or its work in browser storage. Check browser storage settings and try again.";
+      }
+    });
+
+    reflectionAnswer.addEventListener("input", () => {
+      if (activeLessonIndex >= 0) reflectionCache.set(reflectionKey(activeLessonIndex), reflectionAnswer.value);
+    });
+    reflectionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      saveReflection(true);
+    });
+    previousLesson.addEventListener("click", () => {
+      if (activeLessonIndex > 0) openLesson(activeLessonIndex - 1);
+    });
+    nextLesson.addEventListener("click", () => {
+      if (activeLessonIndex < lessonPlans.length - 1) openLesson(activeLessonIndex + 1);
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    showPage(viewForHash(window.location.hash));
+  </script>
+</body>
+</html>
